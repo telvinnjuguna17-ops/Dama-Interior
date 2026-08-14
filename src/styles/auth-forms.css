@@ -1,0 +1,159 @@
+/* Adapted from a Uiverse.io snippet by Yaya12085 — floating-label auth
+   form. Recolored from the original white/royalblue treatment to the
+   DamaInteriors palette (white card, charcoal ink, brass accent) and set
+   in Cormorant Garamond / Jost instead of the default system font.
+   Shared by Login.jsx and Register.jsx so both forms behave identically. */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  background-color: #ffffff;
+  padding: 32px 28px;
+  border-radius: 12px;
+  position: relative;
+  font-family: 'Jost', sans-serif;
+}
+
+.auth-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: #2C2A26;
+  letter-spacing: 0.01em;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-left: 28px;
+  margin: 0;
+}
+.auth-title::before,
+.auth-title::after {
+  position: absolute;
+  content: '';
+  height: 14px;
+  width: 14px;
+  border-radius: 50%;
+  left: 0;
+  background-color: #A8875A;
+}
+.auth-title::after {
+  animation: auth-pulse 1.6s linear infinite;
+}
+
+.auth-message {
+  color: rgba(44, 42, 38, 0.65);
+  font-size: 13.5px;
+  margin: 0;
+}
+
+.auth-signin {
+  color: rgba(44, 42, 38, 0.65);
+  font-size: 13.5px;
+  text-align: center;
+  margin: 0;
+}
+.auth-signin a {
+  color: #6B5F4F;
+  font-weight: 500;
+}
+.auth-signin a:hover {
+  text-decoration: underline;
+  text-decoration-color: #A8875A;
+}
+
+.auth-flex {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+}
+
+.auth-field {
+  position: relative;
+  width: 100%;
+}
+.auth-field .auth-input {
+  width: 100%;
+  padding: 16px 12px 8px 12px;
+  outline: 0;
+  border: 1px solid rgba(44, 42, 38, 0.22);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: 'Jost', sans-serif;
+  color: #2C2A26;
+  background: #fff;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+}
+.auth-field .auth-input:focus {
+  border-color: #A8875A;
+}
+.auth-field .auth-input + span {
+  position: absolute;
+  left: 12px;
+  top: 15px;
+  color: rgba(44, 42, 38, 0.5);
+  font-size: 0.9em;
+  cursor: text;
+  transition: 0.2s ease;
+  pointer-events: none;
+}
+.auth-field .auth-input:placeholder-shown + span {
+  top: 15px;
+  font-size: 0.9em;
+}
+.auth-field .auth-input:focus + span,
+.auth-field .auth-input:not(:placeholder-shown) + span {
+  top: 6px;
+  font-size: 0.68em;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.auth-field .auth-input:valid:not(:placeholder-shown) + span {
+  color: #8B968A;
+}
+
+.auth-remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(44, 42, 38, 0.75);
+  user-select: none;
+}
+.auth-remember input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  accent-color: #A8875A;
+  cursor: pointer;
+}
+
+.auth-submit {
+  border: none;
+  outline: none;
+  background-color: #A8875A;
+  padding: 13px;
+  border-radius: 8px;
+  color: #2C2A26;
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.auth-submit:hover {
+  background-color: #C2A06A;
+}
+
+@keyframes auth-pulse {
+  from {
+    transform: scale(0.9);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
