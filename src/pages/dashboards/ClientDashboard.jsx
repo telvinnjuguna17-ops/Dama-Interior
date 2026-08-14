@@ -61,8 +61,13 @@ export default function ClientDashboard() {
 
   const handlePayBooking = async (e, booking) => {
     e.preventDefault();
-    if (!phoneNumber.trim()) {
-      setPayError('Please enter the M-Pesa phone number.');
+    const digits = phoneNumber.replace(/\D/g, '');
+    const looksValid =
+      (digits.startsWith('0') && digits.length === 10) ||
+      (digits.startsWith('254') && digits.length === 12) ||
+      ((digits.startsWith('7') || digits.startsWith('1')) && digits.length === 9);
+    if (!looksValid) {
+      setPayError('Enter a valid Safaricom number, e.g. 0712345678 or 254712345678.');
       return;
     }
     setPayingNow(true);
@@ -298,7 +303,6 @@ export default function ClientDashboard() {
                       <form
                         onSubmit={(e) => handlePayBooking(e, b)}
                         className="mt-3 flex flex-col gap-2"
-                        onClick={(e) => e.preventDefault()}
                       >
                         {payError && <p className="text-red-700 text-sm">{payError}</p>}
                         <input
