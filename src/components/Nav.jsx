@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export default function Nav() {
+export default function Nav({ onStudioClick }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -13,7 +13,6 @@ export default function Nav() {
   const links = [
     { href: '#process', label: 'Process' },
     { href: '#portfolio', label: 'Portfolio' },
-    { href: '#studio', label: 'Studio' },
     { href: '#contact', label: 'Contact' },
   ];
 
@@ -30,7 +29,18 @@ export default function Nav() {
         </a>
 
         <nav className="hidden min-[861px]:flex gap-9 text-parchment text-[0.95rem]" aria-label="Primary">
-          {links.map((l) => (
+          {links.slice(0, 2).map((l) => (
+            <a key={l.href} href={l.href} className="opacity-80 hover:opacity-100 transition-opacity">
+              {l.label}
+            </a>
+          ))}
+          <button
+            onClick={onStudioClick}
+            className="opacity-80 hover:opacity-100 transition-opacity bg-transparent border-none p-0 font-inherit cursor-pointer"
+          >
+            Studio
+          </button>
+          {links.slice(2).map((l) => (
             <a key={l.href} href={l.href} className="opacity-80 hover:opacity-100 transition-opacity">
               {l.label}
             </a>
@@ -57,7 +67,21 @@ export default function Nav() {
 
       {open && (
         <div className="flex min-[861px]:hidden flex-col gap-5 px-edge py-6 bg-espresso text-parchment">
-          {links.map((l) => (
+          {links.slice(0, 2).map((l) => (
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
+              {l.label}
+            </a>
+          ))}
+          <button
+            onClick={() => {
+              setOpen(false);
+              onStudioClick?.();
+            }}
+            className="text-left bg-transparent border-none p-0 font-inherit cursor-pointer"
+          >
+            Studio
+          </button>
+          {links.slice(2).map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
               {l.label}
             </a>

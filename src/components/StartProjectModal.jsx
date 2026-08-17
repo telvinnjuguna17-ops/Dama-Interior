@@ -7,7 +7,12 @@ import { useNavigate } from 'react-router-dom';
  * studio directly. "Contact Us" scrolls to Footer.jsx's #contact section
  * (real email + phone), it doesn't invent a separate contact flow.
  */
-export default function StartProjectModal({ open, onClose }) {
+export default function StartProjectModal({
+  open,
+  onClose,
+  eyebrow = 'Start your project',
+  heading = 'How would you like to begin?',
+}) {
   const navigate = useNavigate();
 
   if (!open) return null;
@@ -39,8 +44,8 @@ export default function StartProjectModal({ open, onClose }) {
           ×
         </button>
 
-        <p className="label text-walnut mb-2">Start your project</p>
-        <h2 className="font-display text-2xl text-ink mb-6">How would you like to begin?</h2>
+        <p className="label text-walnut mb-2">{eyebrow}</p>
+        <h2 className="font-display text-2xl text-ink mb-6">{heading}</h2>
 
         <div className="flex flex-col gap-3">
           <button

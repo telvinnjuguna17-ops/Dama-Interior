@@ -13,6 +13,18 @@ export default function LandingPage() {
   const [floatingDismissed, setFloatingDismissed] = useState(false);
   const [heroInView, setHeroInView] = useState(true);
   const [startMenuOpen, setStartMenuOpen] = useState(false);
+  const [startMenuCopy, setStartMenuCopy] = useState({
+    eyebrow: 'Start your project',
+    heading: 'How would you like to begin?',
+  });
+
+  const openStudioPrompt = () => {
+    setStartMenuCopy({
+      eyebrow: 'Studio',
+      heading: 'Would you like to create your own mood board? Sign in or log in if you already have an account.',
+    });
+    setStartMenuOpen(true);
+  };
 
   useEffect(() => {
     const timer = setTimeout(() => setFloatingVisible(true), 4500);
@@ -34,7 +46,7 @@ export default function LandingPage() {
 
   return (
     <div>
-      <Nav />
+      <Nav onStudioClick={openStudioPrompt} />
       <main>
         <VideoCarousel />
         <Hero />
@@ -58,14 +70,25 @@ export default function LandingPage() {
           </p>
           <button
             className="bg-brass text-espresso font-semibold px-6 py-3 rounded text-[0.9rem] transition-colors hover:bg-brass-bright"
-            onClick={() => setStartMenuOpen(true)}
+            onClick={() => {
+              setStartMenuCopy({
+                eyebrow: 'Start your project',
+                heading: 'How would you like to begin?',
+              });
+              setStartMenuOpen(true);
+            }}
           >
             Let's Get Started
           </button>
         </div>
       )}
 
-      <StartProjectModal open={startMenuOpen} onClose={() => setStartMenuOpen(false)} />
+      <StartProjectModal
+        open={startMenuOpen}
+        onClose={() => setStartMenuOpen(false)}
+        eyebrow={startMenuCopy.eyebrow}
+        heading={startMenuCopy.heading}
+      />
     </div>
   );
 }

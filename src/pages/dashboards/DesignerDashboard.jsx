@@ -33,10 +33,9 @@ export default function DesignerDashboard() {
       </header>
 
       <div className="container-site py-12">
-        <div className="grid grid-cols-3 gap-5 mb-12">
+        <div className="grid grid-cols-2 gap-5 mb-12">
           <Stat label="Assigned boards" value={data.overview.assigned_boards_count} />
           <Stat label="Pending renders" value={data.overview.pending_renders_count} />
-          <Stat label="Upcoming bookings" value={data.overview.upcoming_bookings_count} />
         </div>
 
         <div className="grid grid-cols-1 min-[901px]:grid-cols-2 gap-12">

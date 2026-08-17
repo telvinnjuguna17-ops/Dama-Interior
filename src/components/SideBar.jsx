@@ -79,10 +79,6 @@ const NAVIGATION = {
           path: '/studio/moodboards',
         },
         {
-          label: 'Bookings',
-          path: '/bookings',
-        },
-        {
           label: 'Portfolio',
           path: '/portfolio',
         },

@@ -332,7 +332,7 @@ export default function AdminDashboard() {
                 createDesignerError
               }
               designers={
-                data.accounts?.designers?.list
+                data.accounts?.designers?.active_list
               }
             />
           )}
@@ -1268,10 +1268,14 @@ function RendersSection({
           )}
 
           <p className="font-display text-xl text-ink mt-4">
-            {render.room_type ||
-              render.title ||
-              `Render #${render.id}`}
+            {render.mood_board_title || `Render #${render.id}`}
           </p>
+
+          {render.client_username && (
+            <p className="text-ink/50 text-sm">
+              Client: {render.client_username}
+            </p>
+          )}
 
           <p className="text-ink/50 text-sm mt-1">
             {formatStatus(
